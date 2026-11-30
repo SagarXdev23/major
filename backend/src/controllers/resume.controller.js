@@ -23,6 +23,11 @@ export const createResume = async (req, res, next) => {
     const { title, template, personal_info, education, experience, projects, skills, certifications, achievements, summary } = req.body;
     const userId = req.user.id;
 
+    // Demo profile: every new resume starts fully filled, so the preview
+    // and the form show real content right away. Name/email always come
+    // from the logged-in user; everything below is editable demo data.
+    const nameSlug = (req.user.name || 'student').toLowerCase().replace(/[^a-z0-9]+/g, '');
+
     const resume = await Resume.create({
       user_id: userId,
       title: title || 'Placement Resume',
@@ -30,21 +35,29 @@ export const createResume = async (req, res, next) => {
       personal_info: personal_info || {
         full_name: req.user.name,
         email: req.user.email,
-        phone: '+91 9876543210',
-        location: 'New Delhi, India',
-        linkedin: 'linkedin.com/in/student',
-        github: 'github.com/student',
-        portfolio: 'student.dev',
+        phone: '+91 98765 43210',
+        location: 'Mathura, Uttar Pradesh',
+        linkedin: `linkedin.com/in/${nameSlug}`,
+        github: `github.com/${nameSlug}`,
+        portfolio: `${nameSlug}.dev`,
       },
-      summary: summary || 'Enthusiastic Computer Science engineering student with a solid background in data structures, algorithms, and full-stack web development. Eager to contribute to high-impact software projects.',
+      summary: summary || 'Computer Science undergraduate (B.Tech CSE, 2027) with hands-on experience building full-stack web apps using the MERN stack. Strong in data structures, algorithms and problem solving, with 300+ DSA problems solved. Looking for a software developer role where I can ship real products and keep learning.',
       education: education || [
         {
-          institution: 'B.Tech in Computer Science & Engineering',
+          institution: 'GLA University, Mathura',
           degree: 'Bachelor of Technology',
-          field_of_study: 'Computer Science',
+          field_of_study: 'Computer Science & Engineering',
           start_date: '2023',
           end_date: '2027',
-          score: '8.8 CGPA',
+          score: '8.5 CGPA',
+        },
+        {
+          institution: 'CBSE Board',
+          degree: 'Senior Secondary (Class XII)',
+          field_of_study: 'Science (PCM)',
+          start_date: '2022',
+          end_date: '2023',
+          score: '92%',
         },
       ],
       experience: experience || [
@@ -55,28 +68,54 @@ export const createResume = async (req, res, next) => {
           start_date: 'Jun 2026',
           end_date: 'Aug 2026',
           current: false,
-          description: 'Engineered RESTful backend microservices handling 2,000+ daily requests. Implemented query caching with Redis, reducing latency by 35%.',
+          description: 'Built REST APIs with Node.js and Express serving 2,000+ daily requests. Added Redis caching, cutting average response time by 35%. Wrote unit tests raising coverage from 40% to 75%.',
+        },
+        {
+          company: 'Coding Club, GLA University',
+          role: 'Technical Lead',
+          location: 'Mathura, UP',
+          start_date: 'Aug 2025',
+          end_date: 'Present',
+          current: true,
+          description: 'Organise weekly DSA practice sessions and hackathons for 100+ students. Mentor juniors on C++, Java and interview preparation.',
         },
       ],
       projects: projects || [
         {
           title: 'PrepGo Placement Platform',
           technologies: 'React, Node.js, Express, MongoDB, Tailwind CSS',
-          link: 'https://github.com/student/prepgo',
-          description: 'Built a full-stack integrated preparation suite for placement readiness with interactive coding & SQL execution engines and ATS resume checker.',
+          link: 'https://github.com/SagarXdev23/major',
+          description: 'Full-stack placement preparation platform: coding & SQL practice with live code execution, mock interviews, ATS resume checker and application tracker.',
+        },
+        {
+          title: 'ToolLove — Free Online Tools',
+          technologies: 'JavaScript, HTML, CSS, Cloudflare Workers',
+          link: 'https://github.com/SagarXdev23',
+          description: 'Built 90+ free in-browser tools (PDF, image, text, finance) used by students and small businesses, with zero backend cost.',
+        },
+        {
+          title: 'Kharcha — Offline Expense Tracker',
+          technologies: 'Android, Capacitor, JavaScript, SQLite',
+          link: '',
+          description: 'Offline-first expense tracker with budgets, smart insights and backup/restore. Built for the Play Store with a 14-day closed testing plan.',
         },
       ],
       skills: skills || [
         { category: 'Programming Languages', items: ['Java', 'C++', 'Python', 'JavaScript'] },
-        { category: 'Web Technologies', items: ['React', 'Node.js', 'Express', 'Tailwind CSS'] },
-        { category: 'Databases & Tools', items: ['MongoDB', 'SQL', 'Git', 'Docker'] },
+        { category: 'Web Technologies', items: ['React', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'] },
+        { category: 'Tools & Platforms', items: ['Git', 'GitHub', 'Docker', 'Postman', 'VS Code'] },
+        { category: 'Core CS Subjects', items: ['Data Structures & Algorithms', 'DBMS', 'Operating Systems', 'Computer Networks'] },
       ],
       certifications: certifications || [
-        { name: 'Full-Stack Web Development Bootcamp', issuer: 'Coursera', date: '2026', url: '' },
+        { name: 'JavaScript Algorithms and Data Structures', issuer: 'freeCodeCamp', date: '2025', url: '' },
+        { name: 'SQL (Intermediate)', issuer: 'HackerRank', date: '2026', url: '' },
+        { name: 'Cloud Computing Fundamentals', issuer: 'NPTEL', date: '2025', url: '' },
       ],
       achievements: achievements || [
-        '5-star problem solver on HackerRank',
-        'Solved 250+ DSA problems across platforms',
+        'Solved 300+ data structure & algorithm problems on LeetCode and CodeChef',
+        'Finalist, Smart India Hackathon 2025',
+        '5-star coder in Java on HackerRank',
+        'Led 2 coding workshops for 100+ students at GLA University',
       ],
       ats_score: 87,
     });
